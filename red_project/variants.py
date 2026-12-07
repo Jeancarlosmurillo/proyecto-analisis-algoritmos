@@ -317,37 +317,195 @@ def competitive_total_utility(base_utilities: Sequence[Sequence[float]],
 
 def competitive_greedy(base_utilities: Sequence[Sequence[float]],
                        edges: Sequence[tuple[int, int]], budget: int,
-                       gamma: float) -> dict:
-    """Greedy miope para competencia (una unidad por paso)."""
+                       gamma: float, rule: int = 1) -> dict:
+    """Asigna unidades bajo competencia aplicando una de las tres reglas G2.
+
+    Regla 1: parte del voraz marginal y acepta transferencias de una unidad
+    entre vecinos únicamente cuando aumentan estrictamente la utilidad total.
+    Regla 2: búsqueda en haz de anchura dos; conserva las dos mejores
+    asignaciones parciales después de cada unidad y devuelve la mejor final.
+    Regla 3: divide los nodos en dos mitades contiguas, ejecuta el voraz en
+    cada mitad con el presupuesto completo y devuelve la mejor asignación.
+    """
     n = len(base_utilities)
     if not isinstance(budget, int) or isinstance(budget, bool) or budget < 0:
         raise ValueError("budget debe ser un entero no negativo")
-    amounts = [0] * n
-    trace = []
-    utility = competitive_total_utility(base_utilities, amounts, gamma, edges)
-    for step in range(1, budget + 1):
-        best_node = None
-        best_gain = float("-inf")
-        for node in range(n):
-            if amounts[node] + 1 >= len(base_utilities[node]):
-                continue
-            candidate = list(amounts)
-            candidate[node] += 1
-            gain = (competitive_total_utility(base_utilities, candidate,
-                                              gamma, edges) - utility)
-            if gain > best_gain or (gain == best_gain and
-                                    (best_node is None or node < best_node)):
-                best_node, best_gain = node, gain
-        # El presupuesto es un máximo (<= B), no una obligación de gastarlo.
-        # Una unidad con ganancia marginal negativa reduciría la utilidad total.
-        if best_node is None or best_gain <= 0:
-            break
-        amounts[best_node] += 1
-        utility = competitive_total_utility(base_utilities, amounts, gamma, edges)
-        trace.append({"step": step, "node": best_node, "gain": best_gain,
-                      "amounts": " ".join(map(str, amounts)),
-                      "utility": utility})
-    return {"amounts": tuple(amounts), "utility": utility, "trace": trace}
+    if not isinstance(rule, int) or isinstance(rule, bool) or rule not in (1, 2, 3):
+        raise ValueError("rule debe ser 1, 2 o 3")
+    if any(not row for row in base_utilities):
+        raise ValueError("cada nodo debe tener una tabla de utilidad no vacía")
+
+    amounts_zero = [0] * n
+    initial_utility = competitive_total_utility(
+        base_utilities, amounts_zero, gamma, edges
+    )
+
+    neighbors = [set() for _ in range(n)]
+    for u, v in edges:
+        neighbors[u].add(v)
+        neighbors[v].add(u)
+
+    def score(amounts: Sequence[int]) -> float:
+        return competitive_total_utility(base_utilities, amounts, gamma, edges)
+
+    def greedy_for_nodes(allowed_nodes: Sequence[int]) -> dict:
+        amounts = [0] * n
+        utility = initial_utility
+        trace = []
+        for step in range(1, budget + 1):
+            best_node = None
+            best_gain = 0.0
+            best_amounts = None
+            best_utility = utility
+            for node in allowed_nodes:
+                if amounts[node] + 1 >= len(base_utilities[node]):
+                    continue
+                candidate = list(amounts)
+                candidate[node] += 1
+                candidate_utility = score(candidate)
+                gain = candidate_utility - utility
+                if (gain > best_gain + 1e-12
+                        or (gain > 1e-12
+                            and abs(gain - best_gain) <= 1e-12
+                            and (best_node is None or node < best_node))):
+                    best_node = node
+                    best_gain = gain
+                    best_amounts = candidate
+                    best_utility = candidate_utility
+            if best_node is None:
+                break
+            amounts = best_amounts
+            utility = best_utility
+            trace.append({
+                "step": step,
+                "node": best_node,
+                "gain": best_gain,
+                "amounts": " ".join(map(str, amounts)),
+                "utility": utility,
+            })
+        return {"amounts": tuple(amounts), "utility": utility, "trace": trace}
+
+    if rule == 1:
+        # La primera fase conserva el voraz marginal original.
+        result = greedy_for_nodes(tuple(range(n)))
+        amounts = list(result["amounts"])
+        utility = result["utility"]
+        trace = list(result["trace"])
+
+        # Búsqueda local: mover una unidad desde un nodo hacia un vecino.
+        # Solo se acepta el mejor movimiento que mejore estrictamente F(x).
+        while True:
+            best_move = None
+            best_utility = utility
+            for source in range(n):
+                if amounts[source] <= 0:
+                    continue
+                for target in sorted(neighbors[source]):
+                    if amounts[target] + 1 >= len(base_utilities[target]):
+                        continue
+                    candidate = list(amounts)
+                    candidate[source] -= 1
+                    candidate[target] += 1
+                    candidate_utility = score(candidate)
+                    if candidate_utility > best_utility + 1e-12:
+                        best_move = (source, target, candidate)
+                        best_utility = candidate_utility
+                    elif (best_move is not None
+                          and abs(candidate_utility - best_utility) <= 1e-12
+                          and (source, target) < best_move[:2]):
+                        best_move = (source, target, candidate)
+            if best_move is None:
+                break
+            source, target, amounts = best_move
+            previous_utility = utility
+            utility = best_utility
+            trace.append({
+                "step": len(trace) + 1,
+                "node": target,
+                "gain": utility - previous_utility,
+                "amounts": " ".join(map(str, amounts)),
+                "utility": utility,
+            })
+        return {
+            "amounts": tuple(amounts),
+            "utility": utility,
+            "trace": trace,
+            "rule": rule,
+        }
+
+    if rule == 2:
+        # Cada alternativa parcial calcula las ganancias de sus nodos factibles.
+        # Se ramifica por los dos nodos con mayor ganancia marginal, incluso
+        # si una de ellas es negativa: las dos asignaciones se comparan por
+        # utilidad total al completar el presupuesto.
+        beam = [(tuple(amounts_zero), initial_utility, [])]
+        for step in range(1, budget + 1):
+            expanded = {}
+            for state_amounts, state_utility, state_trace in beam:
+                candidates = []
+                for node in range(n):
+                    if state_amounts[node] + 1 >= len(base_utilities[node]):
+                        continue
+                    candidate = list(state_amounts)
+                    candidate[node] += 1
+                    candidate_utility = score(candidate)
+                    gain = candidate_utility - state_utility
+                    candidates.append((
+                        -gain, node, tuple(candidate), candidate_utility, gain
+                    ))
+
+                # Como máximo dos decisiones por estado: mayor ganancia,
+                # desempate determinista por índice de nodo.
+                candidates.sort(key=lambda item: (item[0], item[1]))
+                for _, node, candidate_key, candidate_utility, gain in candidates[:2]:
+                    candidate_trace = state_trace + [{
+                        "step": step,
+                        "node": node,
+                        "gain": gain,
+                        "amounts": " ".join(map(str, candidate_key)),
+                        "utility": candidate_utility,
+                    }]
+                    previous = expanded.get(candidate_key)
+                    if (previous is None
+                            or candidate_utility > previous[1] + 1e-12):
+                        expanded[candidate_key] = (
+                            candidate_key, candidate_utility, candidate_trace
+                        )
+            if not expanded:
+                break
+            beam = sorted(
+                expanded.values(),
+                key=lambda item: (-item[1], item[0]),
+            )[:2]
+
+        best = sorted(beam, key=lambda item: (-item[1], item[0]))[0]
+        return {
+            "amounts": best[0],
+            "utility": best[1],
+            "trace": best[2],
+            "rule": rule,
+            "beam_width": 2,
+        }
+
+    # Regla 3: dos mitades contiguas, ambas con el presupuesto completo.
+    middle = (n + 1) // 2
+    partitions = (tuple(range(middle)), tuple(range(middle, n)))
+    candidates = [
+        greedy_for_nodes(partition) for partition in partitions
+    ]
+    best_index = max(
+        range(2),
+        key=lambda index: (candidates[index]["utility"], -index),
+    )
+    best = candidates[best_index]
+    return {
+        "amounts": best["amounts"],
+        "utility": best["utility"],
+        "trace": best["trace"],
+        "rule": rule,
+        "partition": partitions,
+        "selected_partition": best_index,
+    }
 
 
 

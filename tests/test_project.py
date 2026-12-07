@@ -80,6 +80,8 @@ class ProjectTests(unittest.TestCase):
         self._temporary.cleanup()
 
     def test_agg_plot_generation_does_not_require_tk(self):
+        import sys
+
         output = self.tmp / "agg_plot"
         output.mkdir()
         summary = [
@@ -88,16 +90,29 @@ class ProjectTests(unittest.TestCase):
             {"experiment": "g2_costos", "n": 200,
              "seconds_mean": 0.02, "predicted": 0.019},
         ]
-        with (
-            patch.dict("os.environ", {
+
+        # Bloquear Tkinter sin restaurar todo sys.modules.
+        # patch.dict("sys.modules", ...) elimina al salir módulos cargados
+        # durante la prueba, lo que puede dejar NumPy/Matplotlib en un estado
+        # inconsistente para las pruebas siguientes.
+        tkinter_was_loaded = "tkinter" in sys.modules
+        previous_tkinter = sys.modules.get("tkinter")
+        sys.modules["tkinter"] = None
+
+        try:
+            with patch.dict("os.environ", {
                 "MPLBACKEND": "TkAgg",
                 "MPLCONFIGDIR": str(output / "mplconfig"),
-            }),
-            patch.dict("sys.modules", {"tkinter": None}),
-        ):
-            _plot_g2_results(summary, output)
-            import matplotlib
-            self.assertEqual(matplotlib.get_backend().lower(), "agg")
+            }):
+                _plot_g2_results(summary, output)
+
+                import matplotlib
+                self.assertEqual(matplotlib.get_backend().lower(), "agg")
+        finally:
+            if tkinter_was_loaded:
+                sys.modules["tkinter"] = previous_tkinter
+            else:
+                sys.modules.pop("tkinter", None)
 
         png = output / "g2_times.png"
         self.assertTrue(png.is_file())
