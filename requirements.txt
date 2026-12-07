@@ -1,0 +1,3 @@
+# Dependencias opcionales para experimentos y documentos
+matplotlib>=3.8
+reportlab>=4.0

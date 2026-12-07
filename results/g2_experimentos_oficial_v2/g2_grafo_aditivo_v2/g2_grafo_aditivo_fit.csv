@@ -1,0 +1,2 @@
+experiment,n,marginal_count,repetitions_per_budget,x_variable,model,t0_seconds_mean,t0_seconds_std,c_seconds_per_B_log2_n,r_squared
+g2_grafo_aditivo,200,240000,30,B_log2_n,t(B) = t0 + c * B * log2(n),0.03558183334146937,0.0016929734761242474,5.7003306181858406e-08,0.986423291803218

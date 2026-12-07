@@ -1,0 +1,6 @@
+input,algorithm,n,k,budget,seconds,utility
+entrada_G2,selection_greedy,15,4,20,0.0002125999890267849,20.0
+entrada_G2,selection_budgeted,15,4,12.0,0.0002848999574780464,28.0
+entrada_G2,allocation,15,4,20,0.0001463000662624836,74.2
+entrada_G2,selection_exact,15,4,20,0.0025125001557171345,20.0
+entrada_G2,scenario,15,4,20,0.0006474999245256186,257.9

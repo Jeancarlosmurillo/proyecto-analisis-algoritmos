@@ -1,0 +1,5 @@
+experiment,x_variable,empirical_slope,theoretical_slope,r_squared
+allocation_b,b,1.0481287811032072,1.0,0.9973418325487311
+allocation_n,n,,,0.9624790553962412
+selection_exact,n,5.862156819268628,5.0,0.9995566602768335
+selection_greedy,n,0.9936836197860707,1.0,0.9998282175142666

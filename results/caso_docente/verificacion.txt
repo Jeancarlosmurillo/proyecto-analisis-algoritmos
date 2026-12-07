@@ -1,0 +1,40 @@
+Verificación del caso docente
+Archivo: data\entrada_G2.txt
+Entrada: entrada_G2
+N: 15
+k: 4
+B: 20
+Presupuesto con costos: 12.0
+Rondas: 3
+Semilla: 2026
+
+Chequeos:
+[OK] n = 15: n=15
+[OK] 0 <= k <= n: k=4
+[OK] cardinalidad de la selección: |S|=4 <= k=4
+[OK] cobertura recalculada: unión=20 utilidad=20.0
+[OK] presupuesto del reparto: unidades=20 <= B=20
+[OK] topes por nodo: cada cantidad respeta su número de unidades
+[OK] utilidad del reparto recalculada: recalculada=74.2 reportada=74.2
+[OK] longitud de la traza de selección: pasos=4 seleccionados=4
+[OK] suma de marginales de selección: traza=20.0 utilidad=20.0
+[OK] longitud de la traza de reparto: pasos=20 unidades=20
+[OK] suma de marginales de reparto: traza=74.2 utilidad=74.2
+[OK] presupuesto con costos: costo=11.0 <= C=12.0
+[OK] greedy no supera al exacto: greedy=20.0 exacto=20.0
+[OK] cota 1 - 1/e: razón=1.000000 >= 0.632121
+[OK] utilidad del escenario: suma=257.9 total=257.9
+[OK] factibilidad del escenario: cada ronda respeta k y el presupuesto
+[OK] valores finitos: utilidades, razón y costo finitos
+
+Selección: 0 2 4 6
+Utilidad de selección: 20.0
+Utilidad exacta: 20.0
+Razón de aproximación: 1.0
+Selección con costos: 0 2 4 6 7 10 11
+Utilidad con costos: 28.0
+Unidades repartidas: 20
+Utilidad del reparto: 74.2
+Tiempo de selección: 0.000212600 s
+Tiempo de reparto: 0.000146300 s
+RESULTADO: OK

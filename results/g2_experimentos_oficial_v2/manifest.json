@@ -1,0 +1,256 @@
+{
+  "command": {
+    "argv": [
+      "python",
+      "-m",
+      "red_project.cli",
+      "experiment-g2",
+      "--output",
+      "results/g2_experimentos_oficial_v2",
+      "--repetitions",
+      "10"
+    ],
+    "display": "python -m red_project.cli experiment-g2 --output results/g2_experimentos_oficial_v2 --repetitions 10"
+  },
+  "dependencies": {
+    "matplotlib": "3.11.2"
+  },
+  "finished_at_utc": "2026-12-07T01:50:56Z",
+  "generated_files": [
+    {
+      "path": "g2_grafo_aditivo_v2/g2_grafo_aditivo.png",
+      "sha256": "82f60e448c21c36db7b9e0d1110af06bb01c16dd5afa5cd8a9469179b2de89f8",
+      "size_bytes": 75520
+    },
+    {
+      "path": "g2_grafo_aditivo_v2/g2_grafo_aditivo_baseline.csv",
+      "sha256": "4aa00a56006e241e901d6d7769baac2dc4212ebb25eb0084c9e3002388a048b0",
+      "size_bytes": 1988
+    },
+    {
+      "path": "g2_grafo_aditivo_v2/g2_grafo_aditivo_fit.csv",
+      "sha256": "d82c0e1109681aa6774ce82e25b349418d94b33140a2a8b369a4dec186479a1b",
+      "size_bytes": 285
+    },
+    {
+      "path": "g2_grafo_aditivo_v2/g2_grafo_aditivo_summary.csv",
+      "sha256": "a6283d87aa65c5960e8e1a709256850706fcb50fda48f15c69f2104c3feb05ef",
+      "size_bytes": 1343
+    },
+    {
+      "path": "g2_grafo_aditivo_v2/g2_grafo_aditivo_times.csv",
+      "sha256": "d6d1fc835e8238149eb407e84e2badb99dbf093f6e9e8e21c61c57d82c63435a",
+      "size_bytes": 28443
+    },
+    {
+      "path": "g2_growth_fit.csv",
+      "sha256": "210ab9df1fa563dbce702cbe72d916344d2d0ac2a718e314b29f28545037f44d",
+      "size_bytes": 176
+    },
+    {
+      "path": "g2_summary.csv",
+      "sha256": "62fb8c9dec6919792cde06d7b282361f9cfdf3658240b7c11082cebc29bd689d",
+      "size_bytes": 1318
+    },
+    {
+      "path": "g2_times.csv",
+      "sha256": "af84254e914b4728ef54898210de1dea8405ef426cc796d03dcb27123b481232",
+      "size_bytes": 7669
+    },
+    {
+      "path": "g2_times.png",
+      "sha256": "9c34052e34139cccb5b938e9252955e5f73d12fe301a7c957780c9c06688e02f",
+      "size_bytes": 82265
+    }
+  ],
+  "git": {
+    "available": true,
+    "branch": "main",
+    "clean": false,
+    "commit_sha": "78b04d330c7277601b9573c4d56f403aa1b5e434",
+    "modified_paths": [
+      {
+        "path": "Informe.pdf",
+        "status": " M"
+      },
+      {
+        "path": "\"Manual T\\303\\251cnico.pdf\"",
+        "status": " M"
+      },
+      {
+        "path": "README.md",
+        "status": " M"
+      },
+      {
+        "path": "red_project/__init__.py",
+        "status": " M"
+      },
+      {
+        "path": "red_project/allocation.py",
+        "status": " M"
+      },
+      {
+        "path": "red_project/cli.py",
+        "status": " M"
+      },
+      {
+        "path": "red_project/experiments.py",
+        "status": " M"
+      },
+      {
+        "path": "red_project/selection.py",
+        "status": " M"
+      },
+      {
+        "path": "red_project/variants.py",
+        "status": " M"
+      },
+      {
+        "path": "results/approximation.png",
+        "status": " M"
+      },
+      {
+        "path": "results/summary.csv",
+        "status": " M"
+      },
+      {
+        "path": "results/times.csv",
+        "status": " M"
+      },
+      {
+        "path": "results/times.png",
+        "status": " M"
+      },
+      {
+        "path": "tests/test_project.py",
+        "status": " M"
+      }
+    ],
+    "untracked_paths": [
+      "data/entrada_G2.txt",
+      "docs/Guion_Sustentacion.md",
+      "docs/Informe.md",
+      "docs/Manual_Tecnico.md",
+      "docs/build_pdfs.py",
+      "docs/originales/Informe.pdf",
+      "\"docs/originales/Manual T\\303\\251cnico.pdf\"",
+      "red_project/case_io.py",
+      "red_project/controls.py",
+      "red_project/docente.py",
+      "results/allocation_times.png",
+      "results/caso_docente/escenario.csv",
+      "results/caso_docente/ganancias_marginales.csv",
+      "results/caso_docente/reparto_traza.csv",
+      "results/caso_docente/resumen.csv",
+      "results/caso_docente/seleccion_traza.csv",
+      "results/caso_docente/tiempo.csv",
+      "results/caso_docente/verificacion.csv",
+      "results/caso_docente/verificacion.txt",
+      "results/g2_controles/costos/costos_resumen.csv",
+      "results/g2_controles/costos/costos_traza.csv",
+      "results/g2_controles/costos/costos_verificacion.txt",
+      "results/g2_controles/grafo/grafo_resumen.csv",
+      "results/g2_controles/grafo/grafo_traza.csv",
+      "results/g2_controles/grafo/grafo_verificacion.txt",
+      "results/g2_controles/grafo_directo/grafo_resumen.csv",
+      "results/g2_controles/grafo_directo/grafo_traza.csv",
+      "results/g2_controles/grafo_directo/grafo_verificacion.txt",
+      "results/g2_controles/rondas/rondas_comparacion.csv",
+      "results/g2_controles/rondas/rondas_resumen.csv",
+      "results/g2_controles/rondas/rondas_traza.csv",
+      "results/g2_controles/rondas/rondas_verificacion.txt",
+      "results/g2_experimentos/g2_growth_fit.csv",
+      "results/g2_experimentos/g2_summary.csv",
+      "results/g2_experimentos/g2_times.csv",
+      "results/g2_experimentos/g2_times.png",
+      "results/g2_experimentos_oficial/g2_growth_fit.csv",
+      "results/g2_experimentos_oficial/g2_summary.csv",
+      "results/g2_experimentos_oficial/g2_times.csv",
+      "results/g2_experimentos_oficial/manifest.json",
+      "results/g2_experimentos_v2/g2_grafo_aditivo_v2/g2_grafo_aditivo.png",
+      "results/g2_experimentos_v2/g2_grafo_aditivo_v2/g2_grafo_aditivo_baseline.csv",
+      "results/g2_experimentos_v2/g2_grafo_aditivo_v2/g2_grafo_aditivo_fit.csv",
+      "results/g2_experimentos_v2/g2_grafo_aditivo_v2/g2_grafo_aditivo_summary.csv",
+      "results/g2_experimentos_v2/g2_grafo_aditivo_v2/g2_grafo_aditivo_times.csv",
+      "results/g2_experimentos_v2/g2_growth_fit.csv",
+      "results/g2_experimentos_v2/g2_summary.csv",
+      "results/g2_experimentos_v2/g2_times.csv",
+      "results/g2_experimentos_v2/g2_times.png",
+      "results/g2_grafo_aditivo_v2/g2_grafo_aditivo.png",
+      "results/g2_grafo_aditivo_v2/g2_grafo_aditivo_baseline.csv",
+      "results/g2_grafo_aditivo_v2/g2_grafo_aditivo_fit.csv",
+      "results/g2_grafo_aditivo_v2/g2_grafo_aditivo_summary.csv",
+      "results/g2_grafo_aditivo_v2/g2_grafo_aditivo_times.csv",
+      "results/growth_fit.csv"
+    ]
+  },
+  "manifest_file": "manifest.json",
+  "parameters": {
+    "g2_costos": {
+      "budget": "max(5, n // 10)",
+      "elements_per_node": 10,
+      "node_cost_range_inclusive": [
+        1,
+        10
+      ],
+      "repetitions_per_size": 10,
+      "seed_formula": "n * 1000 + repetition",
+      "sizes_n": [
+        100,
+        200,
+        400,
+        800,
+        1600
+      ],
+      "theoretical_model": "n^2 (with bounded utility evaluation cost)",
+      "universe_size": "max(20, n // 2)"
+    },
+    "g2_grafo_aditivo": {
+      "baseline_budget": 0,
+      "budgets": [
+        5000,
+        10000,
+        20000,
+        40000,
+        80000
+      ],
+      "graph": "ring adjacency, degree 2",
+      "marginal_count": 240000,
+      "neighbor_influence": 0.2,
+      "node_count_n": 200,
+      "repetitions_per_budget": 30,
+      "seed_formula": "5000 + repetition",
+      "theoretical_model": "t(B) = t0 + c * B * log2(n)",
+      "units_per_node": 1200
+    },
+    "g2_rondas": {
+      "cardinality_k": 10,
+      "failure_probability": 0.0,
+      "node_count_N": 200,
+      "repetitions_per_T": 10,
+      "round_counts_T": [
+        10,
+        20,
+        40,
+        80,
+        160
+      ],
+      "seed_formula": "T * 1000 + repetition",
+      "theoretical_model": "T * (N*k + N + B*log2(N))",
+      "total_budget": 4000
+    }
+  },
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": {
+    "executable": "C:\\Users\\JeanCa\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "implementation": "CPython",
+    "version": "3.13.13 (tags/v3.13.13:01104ce, Apr  7 2026, 19:25:48) [MSC v.1944 64 bit (AMD64)]"
+  },
+  "schema_version": 1,
+  "source_sha256": {
+    "red_project/cli.py": "10f1bf2dcb2ea59e5ae27c983cb6ee135e466a798dc51eaa1520df32849efe91",
+    "red_project/experiments.py": "3bbf50f72f00a4c0fde962d7adf933a36be9c93ba4cabfadbe22918de3d7294c"
+  },
+  "started_at_utc": "2026-12-07T01:50:24Z",
+  "status": "completed"
+}

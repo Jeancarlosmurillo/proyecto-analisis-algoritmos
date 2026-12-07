@@ -1,0 +1,18 @@
+check,passed,detail
+n = 15,1,n=15
+0 <= k <= n,1,k=4
+cardinalidad de la selección,1,|S|=4 <= k=4
+cobertura recalculada,1,unión=20 utilidad=20.0
+presupuesto del reparto,1,unidades=20 <= B=20
+topes por nodo,1,cada cantidad respeta su número de unidades
+utilidad del reparto recalculada,1,recalculada=74.2 reportada=74.2
+longitud de la traza de selección,1,pasos=4 seleccionados=4
+suma de marginales de selección,1,traza=20.0 utilidad=20.0
+longitud de la traza de reparto,1,pasos=20 unidades=20
+suma de marginales de reparto,1,traza=74.2 utilidad=74.2
+presupuesto con costos,1,costo=11.0 <= C=12.0
+greedy no supera al exacto,1,greedy=20.0 exacto=20.0
+cota 1 - 1/e,1,razón=1.000000 >= 0.632121
+utilidad del escenario,1,suma=257.9 total=257.9
+factibilidad del escenario,1,cada ronda respeta k y el presupuesto
+valores finitos,1,"utilidades, razón y costo finitos"
