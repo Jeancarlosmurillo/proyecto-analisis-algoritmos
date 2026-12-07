@@ -1,0 +1,7 @@
+strategy,round,new_failures,cumulative_failures,active_nodes,selected_nodes,selection_coverage,planned_budget,carry_in,available_budget,amounts_by_node,spent_budget,carry_to_next,allocation_utility,round_total_utility
+uniform,1,N09 N10,N09 N10,N01 N02 N03 N04 N05 N06 N07 N08,N01 N02 N03 N04,30,5,0,5,N01:1 N02:1 N03:1 N04:1,4,1,30.0,60.0
+uniform,2,N01 N02 N03 N04 N10,N01 N02 N03 N04 N09 N10,N05 N06 N07 N08,N05 N06 N07 N08,14,5,1,6,N05:2 N06:2 N07:1 N08:1,6,0,143.0,157.0
+uniform,3,N01 N02 N03 N04,N01 N02 N03 N04 N09 N10,N05 N06 N07 N08,N05 N06 N07 N08,14,5,0,5,N05:2 N06:1 N07:1 N08:1,5,0,124.0,138.0
+concentrated,1,N09 N10,N09 N10,N01 N02 N03 N04 N05 N06 N07 N08,N01 N02 N03 N04,30,8,0,8,N01:1 N02:1 N03:1 N04:1,4,4,30.0,60.0
+concentrated,2,N01 N02 N03 N04 N10,N01 N02 N03 N04 N09 N10,N05 N06 N07 N08,N05 N06 N07 N08,14,5,4,9,N05:3 N06:2 N07:2 N08:2,9,0,193.0,207.0
+concentrated,3,N01 N02 N03 N04,N01 N02 N03 N04 N09 N10,N05 N06 N07 N08,N05 N06 N07 N08,14,2,0,2,N05:1 N06:1 N07:0 N08:0,2,0,53.0,67.0

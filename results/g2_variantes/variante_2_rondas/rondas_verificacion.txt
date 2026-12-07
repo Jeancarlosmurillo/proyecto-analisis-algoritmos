@@ -1,0 +1,12 @@
+Variante 2: rondas con fallas fijadas
+
+[OK] uniform: gasto + saldo final conserva B
+[OK] uniform: el saldo nunca es negativo
+[OK] uniform: no se asigna a nodos fallidos
+[OK] uniform: los montos no superan capacidad seleccionada
+[OK] concentrated: gasto + saldo final conserva B
+[OK] concentrated: el saldo nunca es negativo
+[OK] concentrated: no se asigna a nodos fallidos
+[OK] concentrated: los montos no superan capacidad seleccionada
+
+RESULTADO: OK

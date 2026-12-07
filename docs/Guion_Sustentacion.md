@@ -98,3 +98,30 @@ verificación automática pasa.
 - Explicar por qué `c_f` afecta la cota de la fuerza bruta.
 - Interpretar una gráfica medida vs. teoría y su `R^2`.
 - Distinguir la cota de cardinalidad de la cota con presupuesto.
+
+
+## 9. Demostración de los archivos JSON G2
+
+Desde la raíz del repositorio, ejecutar:
+
+```powershell
+python -m red_project.cli g2-variants --input-dir data/g2 --output results/g2_variantes
+```
+
+Explicar los resultados:
+
+- **Costos:** el algoritmo selecciona N01, N02, N05 y N08; gasta 12 de 12 y
+  cubre los 12 elementos. La referencia exacta confirma el mismo valor óptimo.
+- **Rondas:** las fallas son fijas y acumulativas. Se comparan los presupuestos
+  uniforme (5, 5, 5) y concentrado (8, 5, 2). El saldo no gastado por capacidad
+  pasa a la siguiente ronda.
+- **Grafo aditivo:** la tabla h(x) aporta externalidad según el grado del nodo:
+  u_i(x_i) + gamma * grado(i) * h(x_i). Con B=8, la utilidad total es 118 y
+  coincide con la enumeración exacta.
+- **Competencia:** el voraz marginal obtiene 19, igual que el óptimo exacto.
+  La estrategia de concentrar todo el presupuesto en un nodo obtiene 18. No
+  se debe afirmar que el voraz marginal falla en estos datos.
+
+Los archivos `*_verificacion.txt` y `verificacion_global.json` muestran los
+chequeos. En Windows PowerShell 5.1, repetir suite y ejecución con
+`.\scripts\probar_variantes_g2.ps1`.

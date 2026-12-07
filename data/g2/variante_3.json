@@ -1,0 +1,40 @@
+{
+  "caso": "variante_3",
+  "aditivo": {
+    "parametros": {"variante":"grafo_aditivo","numero_nodos":10,"presupuesto_ruido_B":8,"gamma":1},
+    "h": [0,3,5,6],
+    "grafo": [
+      {"u":"N01","v":"N02"},{"u":"N02","v":"N03"},{"u":"N03","v":"N04"},{"u":"N04","v":"N05"},{"u":"N05","v":"N06"},{"u":"N06","v":"N07"},{"u":"N07","v":"N08"},{"u":"N08","v":"N09"},{"u":"N09","v":"N10"},{"u":"N01","v":"N03"},{"u":"N02","v":"N05"},{"u":"N04","v":"N06"},{"u":"N05","v":"N08"},{"u":"N07","v":"N09"}
+    ],
+    "nodos": [
+      {"id":"N01","presupuesto_total_nodo":3,"utilidad":[0,6,10,12]},
+      {"id":"N02","presupuesto_total_nodo":3,"utilidad":[0,5,8,9]},
+      {"id":"N03","presupuesto_total_nodo":3,"utilidad":[0,7,11,13]},
+      {"id":"N04","presupuesto_total_nodo":3,"utilidad":[0,4,7,8]},
+      {"id":"N05","presupuesto_total_nodo":3,"utilidad":[0,8,13,15]},
+      {"id":"N06","presupuesto_total_nodo":3,"utilidad":[0,3,5,6]},
+      {"id":"N07","presupuesto_total_nodo":3,"utilidad":[0,6,9,11]},
+      {"id":"N08","presupuesto_total_nodo":3,"utilidad":[0,5,7,8]},
+      {"id":"N09","presupuesto_total_nodo":3,"utilidad":[0,4,7,9]},
+      {"id":"N10","presupuesto_total_nodo":3,"utilidad":[0,9,13,15]}
+    ]
+  },
+  "competencia": {
+    "parametros": {"variante":"grafo_competencia","numero_nodos":10,"presupuesto_ruido_B":2,"gamma":1},
+    "grafo": [
+      {"u":"N01","v":"N02"},{"u":"N02","v":"N03"},{"u":"N03","v":"N04"},{"u":"N04","v":"N05"},{"u":"N05","v":"N06"},{"u":"N06","v":"N07"},{"u":"N07","v":"N08"},{"u":"N08","v":"N09"},{"u":"N09","v":"N10"},{"u":"N01","v":"N03"},{"u":"N02","v":"N05"},{"u":"N04","v":"N06"},{"u":"N05","v":"N08"},{"u":"N07","v":"N09"}
+    ],
+    "nodos": [
+      {"id":"N01","presupuesto_total_nodo":3,"utilidad":[0,3,5,6]},
+      {"id":"N02","presupuesto_total_nodo":3,"utilidad":[0,3,5,6]},
+      {"id":"N03","presupuesto_total_nodo":3,"utilidad":[0,3,5,6]},
+      {"id":"N04","presupuesto_total_nodo":3,"utilidad":[0,3,5,6]},
+      {"id":"N05","presupuesto_total_nodo":3,"utilidad":[0,3,5,6]},
+      {"id":"N06","presupuesto_total_nodo":3,"utilidad":[0,3,5,6]},
+      {"id":"N07","presupuesto_total_nodo":3,"utilidad":[0,3,5,6]},
+      {"id":"N08","presupuesto_total_nodo":3,"utilidad":[0,3,5,6]},
+      {"id":"N09","presupuesto_total_nodo":3,"utilidad":[0,11,18,20]},
+      {"id":"N10","presupuesto_total_nodo":3,"utilidad":[0,12,16,17]}
+    ]
+  }
+}

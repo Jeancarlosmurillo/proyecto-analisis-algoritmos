@@ -1,0 +1,3 @@
+strategy,planned_budgets,spent_total,final_carry,budget_conserved,total_budget,total_utility
+uniform,5 5 5,15,0,15,15,355.0
+concentrated,8 5 2,15,0,15,15,334.0

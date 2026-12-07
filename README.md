@@ -169,3 +169,22 @@ python docs/build_pdfs.py
 El script respalda los PDF originales en `docs/originales/` antes de
 reemplazarlos. El guion de sustentación está en
 [`docs/Guion_Sustentacion.md`](docs/Guion_Sustentacion.md).
+
+
+## Variantes G2 entregadas en JSON
+
+Los tres casos JSON se encuentran en `data/g2/`. Para ejecutarlos y generar
+resúmenes, trazas y verificaciones:
+
+```powershell
+python -m red_project.cli g2-variants --input-dir data/g2 --output results/g2_variantes
+```
+
+Para validar en Windows PowerShell 5.1 también está disponible
+`.\scripts\probar_variantes_g2.ps1`. La semántica aplicada y los resultados
+están documentados en [`docs/G2_Variantes_JSON.md`](docs/G2_Variantes_JSON.md).
+
+En competencia se distinguen dos estrategias: el voraz marginal obtiene 19,
+igual que el óptimo exacto; la política que concentra todo el presupuesto en
+un solo nodo obtiene 18. No se presenta la primera como un fallo del voraz
+marginal.

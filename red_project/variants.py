@@ -338,7 +338,9 @@ def competitive_greedy(base_utilities: Sequence[Sequence[float]],
             if gain > best_gain or (gain == best_gain and
                                     (best_node is None or node < best_node)):
                 best_node, best_gain = node, gain
-        if best_node is None:
+        # El presupuesto es un máximo (<= B), no una obligación de gastarlo.
+        # Una unidad con ganancia marginal negativa reduciría la utilidad total.
+        if best_node is None or best_gain <= 0:
             break
         amounts[best_node] += 1
         utility = competitive_total_utility(base_utilities, amounts, gamma, edges)
@@ -346,6 +348,36 @@ def competitive_greedy(base_utilities: Sequence[Sequence[float]],
                       "amounts": " ".join(map(str, amounts)),
                       "utility": utility})
     return {"amounts": tuple(amounts), "utility": utility, "trace": trace}
+
+
+
+def competitive_total_gain_greedy(
+    base_utilities: Sequence[Sequence[float]],
+    edges: Sequence[tuple[int, int]], budget: int, gamma: float,
+) -> dict:
+    """Algoritmo de referencia por utilidad total concentrando el presupuesto.
+
+    Evalúa, para cada nodo, la utilidad total de asignarle de una vez tantas
+    unidades como permita el presupuesto (y su capacidad), y elige el mejor.
+    Se incluye para contrastarlo con el voraz por ganancia marginal en la
+    variante de competencia; no tiene garantía general de optimalidad.
+    """
+    if not isinstance(budget, int) or isinstance(budget, bool) or budget < 0:
+        raise ValueError("budget debe ser un entero no negativo")
+    candidates = []
+    for node, row in enumerate(base_utilities):
+        if not row:
+            raise ValueError("cada nodo debe tener una tabla de utilidad")
+        amount = min(budget, len(row) - 1)
+        amounts = tuple(amount if i == node else 0
+                        for i in range(len(base_utilities)))
+        value = competitive_total_utility(base_utilities, amounts, gamma, edges)
+        candidates.append({"node": node, "amounts": amounts, "utility": value})
+    if not candidates:
+        return {"amounts": (), "utility": 0.0, "chosen": "none", "candidates": []}
+    best = max(candidates, key=lambda item: (item["utility"], -item["node"]))
+    return {"amounts": best["amounts"], "utility": best["utility"],
+            "chosen": best["node"], "candidates": candidates}
 
 
 def competitive_bruteforce(base_utilities: Sequence[Sequence[float]],

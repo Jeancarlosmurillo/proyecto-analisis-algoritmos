@@ -1,0 +1,2 @@
+case,algorithm,selected_nodes,selected_count,cost_spent,budget_W,covered_elements,exact_nodes,exact_cost,exact_covered,approximation_ratio,quoted_guarantee
+variante_1,greedy_budgeted_density_plus_best_singleton,N01 N02 N05 N08,4,12.0,12.0,12,N01 N02 N05 N08,12.0,12,1.0,0.31606027941427883

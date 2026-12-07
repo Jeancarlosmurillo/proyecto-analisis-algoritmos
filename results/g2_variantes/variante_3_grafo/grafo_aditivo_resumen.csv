@@ -1,0 +1,2 @@
+case,budget_B,gamma,h,edges,selected_allocation,budget_spent,base_utility,externality_utility,total_utility,exact_allocation,exact_utility
+variante_3_aditivo,8,1.0,0.0 3.0 5.0 6.0,14,N01:0 N02:1 N03:1 N04:1 N05:2 N06:0 N07:1 N08:1 N09:1 N10:0,8,44.0,74.0,118.0,N01:0 N02:1 N03:1 N04:1 N05:2 N06:0 N07:1 N08:1 N09:1 N10:0,118.0

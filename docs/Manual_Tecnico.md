@@ -16,9 +16,12 @@
 | `red_project/case_io.py` | Parser y validación del archivo externo del caso docente |
 | `red_project/docente.py` | Ejecución del caso, trazas, tiempos y verificación |
 | `red_project/experiments.py` | Instancias, mediciones, estadísticas, contraste medido vs. teórico y coordinador de la campaña G2 |
+| `red_project/g2_cases.py` | Lectura, validación, ejecución y exportación de los tres casos JSON G2 |
 | `red_project/cli.py` | Interfaz de línea de comandos |
 | `data/entrada_G2.txt` | Instancia de 15 nodos en el formato del caso docente |
 | `tests/test_project.py` | Pruebas automatizadas |
+| `tests/test_g2_cases.py` | Pruebas de integración de los tres JSON G2 |
+| `scripts/probar_variantes_g2.ps1` | Secuencia de pruebas desde Windows PowerShell 5.1 |
 | `docs/` | Fuentes Markdown del informe y del manual |
 | `docs/build_pdfs.py` | Generación de los PDF a partir de las fuentes Markdown |
 
@@ -104,6 +107,27 @@ python -m red_project.cli case --input data/entrada_G2.txt --output results/caso
 ```
 
 Ejecuta el caso de 15 nodos, valida la instancia, mide selección exacta, selección voraz, selección con costos, reparto y escenario, y escribe resumen, tiempos, trazas y verificación. Si la verificación falla, el comando termina con código de salida distinto de cero.
+
+
+### 4.6 Variantes G2 desde archivos JSON
+
+Los casos `data/g2/variante_1.json`, `variante_2.json` y `variante_3.json`
+se ejecutan juntos con:
+
+```powershell
+python -m red_project.cli g2-variants --input-dir data/g2 --output results/g2_variantes
+```
+
+El comando genera CSV de resumen y trazas por variante, archivos TXT de
+verificación y `verificacion_global.json`. No modifica la campaña
+`results/g2_experimentos_oficial_v2/`. La semántica aplicada y los resultados
+esperados están en `docs/G2_Variantes_JSON.md`.
+
+En Windows PowerShell 5.1 se puede ejecutar la secuencia completa con:
+
+```powershell
+.\scripts\probar_variantes_g2.ps1
+```
 
 ## 5. Formatos, contratos y flujo de ejecución
 
@@ -231,6 +255,14 @@ Formato JSON equivalente:
 - `AllocationStep`: paso, nodo, unidad, marginal, utilidad acumulada y presupuesto restante.
 - `ScenarioRound` y `ScenarioResult`: selección, montos y utilidades por ronda.
 - El montículo guarda `(-marginal, node, position)`; la cobertura se representa con `frozenset[int]` y los vecindarios con `set[int]`.
+
+### `run_g2_variants(input_dir, output_dir)`
+
+Carga los tres JSON de G2, valida identificadores, presupuestos, tablas de utilidad y grafos, ejecuta las variantes y escribe resúmenes, trazas y verificaciones. La competencia se contrasta con enumeración exacta y no fuerza que una heurística pierda si la instancia no lo muestra.
+
+### `competitive_total_gain_greedy(base_utilities, edges, budget, gamma)`
+
+Baseline que concentra el presupuesto factible en un solo nodo y elige la mejor utilidad total. Se usa como contraste, sin garantía general de optimalidad.
 
 ### 5.14 Mapa de algoritmos
 

@@ -11,6 +11,7 @@ import csv
 import itertools
 import json
 import math
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -480,32 +481,60 @@ def _run_variant3_competition(section: dict, out: Path) -> dict:
     return {"summary": summary, "verified": ok, "observation": observation}
 
 
+
 def run_g2_variants(input_dir: Path, output_dir: Path) -> dict:
-    """Ejecuta las variantes JSON G2 y escribe resumen, trazas y verificaciones."""
+    """Ejecuta los JSON G2 y publica salidas solo si toda la validación termina bien.
+
+    La salida se construye primero en una carpeta temporal junto al destino.
+    Si una validación o algoritmo falla, no deja una carpeta incompleta ni
+    modifica resultados anteriores.
+    """
     input_dir = Path(input_dir)
     output_dir = Path(output_dir)
     required = [input_dir / f"variante_{i}.json" for i in (1, 2, 3)]
     missing = [str(path) for path in required if not path.is_file()]
     if missing:
         raise FileNotFoundError("Faltan archivos G2: " + ", ".join(missing))
-    output_dir.mkdir(parents=True, exist_ok=True)
-    v1 = _run_variant1(required[0], output_dir / "variante_1_costos")
-    v2 = _run_variant2(required[1], output_dir / "variante_2_rondas")
-    data3 = _read_json(required[2])
-    if data3.get("caso") != "variante_3":
-        raise ValueError("variante_3: nombre de caso incorrecto")
-    v3a = _run_variant3_additive(data3.get("aditivo", {}), output_dir / "variante_3_grafo")
-    v3c = _run_variant3_competition(data3.get("competencia", {}), output_dir / "variante_3_grafo")
-    checks = {
-        "variante_1_costos": v1["verified"],
-        "variante_2_rondas": v2["verified"],
-        "variante_3_aditivo": v3a["verified"],
-        "variante_3_competencia": v3c["verified"],
-    }
-    (output_dir / "verificacion_global.json").write_text(
-        json.dumps({"checks": checks, "all_passed": all(checks.values()),
-                    "competition_observation": v3c["observation"]},
-                   ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if output_dir.exists() and any(output_dir.iterdir()):
+        raise FileExistsError(
+            f"La carpeta de salida ya contiene archivos: {output_dir}. "
+            "Usa una ruta nueva para conservar los resultados anteriores."
+        )
+    output_dir.parent.mkdir(parents=True, exist_ok=True)
+
+    with tempfile.TemporaryDirectory(
+        prefix=f".{output_dir.name}_g2_", dir=output_dir.parent
+    ) as temporary:
+        staged_output = Path(temporary) / "results"
+        staged_output.mkdir()
+        v1 = _run_variant1(required[0], staged_output / "variante_1_costos")
+        v2 = _run_variant2(required[1], staged_output / "variante_2_rondas")
+        data3 = _read_json(required[2])
+        if data3.get("caso") != "variante_3":
+            raise ValueError("variante_3: nombre de caso incorrecto")
+        v3a = _run_variant3_additive(
+            data3.get("aditivo", {}), staged_output / "variante_3_grafo"
+        )
+        v3c = _run_variant3_competition(
+            data3.get("competencia", {}), staged_output / "variante_3_grafo"
+        )
+        checks = {
+            "variante_1_costos": v1["verified"],
+            "variante_2_rondas": v2["verified"],
+            "variante_3_aditivo": v3a["verified"],
+            "variante_3_competencia": v3c["verified"],
+        }
+        (staged_output / "verificacion_global.json").write_text(
+            json.dumps({"checks": checks, "all_passed": all(checks.values()),
+                        "competition_observation": v3c["observation"]},
+                       ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
+        if not all(checks.values()):
+            raise RuntimeError("Una o más validaciones de las variantes G2 fallaron.")
+        if output_dir.exists():
+            output_dir.rmdir()
+        staged_output.rename(output_dir)
+
     return {"checks": checks, "all_passed": all(checks.values()),
             "variant1": v1["summary"], "variant2": v2["summary"],
             "additive": v3a["summary"], "competition": v3c["summary"],

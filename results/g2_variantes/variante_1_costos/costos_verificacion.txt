@@ -1,0 +1,9 @@
+Variante 1: costos de participación
+
+[OK] el costo voraz no supera W
+[OK] el costo exacto no supera W
+[OK] la utilidad voraz coincide con la cobertura calculada
+[OK] el voraz alcanza la cota de aproximación citada
+[OK] el valor voraz no supera el óptimo exacto
+
+RESULTADO: OK

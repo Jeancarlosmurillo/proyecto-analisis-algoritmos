@@ -1,0 +1,2 @@
+case,budget_B,gamma,edges,greedy_allocation,greedy_utility,exact_allocation,exact_utility,heuristic1_allocation,heuristic1_utility,total_gain_greedy_allocation,total_gain_greedy_utility,total_gain_greedy_is_exact_on_this_instance,marginal_greedy_is_exact_on_this_instance
+variante_3_competencia,2,1.0,14,N01:0 N02:0 N03:0 N04:0 N05:0 N06:0 N07:0 N08:0 N09:1 N10:1,19.0,N01:0 N02:0 N03:0 N04:0 N05:0 N06:0 N07:0 N08:0 N09:1 N10:1,19.0,N01:0 N02:0 N03:0 N04:0 N05:0 N06:0 N07:0 N08:0 N09:1 N10:1,19.0,N01:0 N02:0 N03:0 N04:0 N05:0 N06:0 N07:0 N08:0 N09:2 N10:0,18.0,False,True

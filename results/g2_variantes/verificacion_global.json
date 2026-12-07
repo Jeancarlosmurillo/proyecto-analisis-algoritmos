@@ -1,0 +1,10 @@
+{
+  "checks": {
+    "variante_1_costos": true,
+    "variante_2_rondas": true,
+    "variante_3_aditivo": true,
+    "variante_3_competencia": true
+  },
+  "all_passed": true,
+  "competition_observation": "El voraz por ganancia total concentrada obtiene 18; el óptimo exacto obtiene 19. En cambio, el voraz marginal obtiene 19 y sí alcanza el óptimo en esta instancia."
+}

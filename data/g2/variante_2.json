@@ -1,0 +1,30 @@
+{
+  "caso": "variante_2",
+  "parametros": {
+    "variante": "rondas_con_fallas",
+    "numero_nodos": 10,
+    "numero_rondas": 3,
+    "cupo_participantes_por_ronda_k": 4,
+    "presupuesto_ruido_B": 15
+  },
+  "fallas": {
+    "modo": "fijadas",
+    "por_ronda": [
+      ["N09", "N10"],
+      ["N01", "N02", "N03", "N04", "N10"],
+      ["N01", "N02", "N03", "N04"]
+    ]
+  },
+  "nodos": [
+    {"id":"N01","presupuesto_total_nodo":1,"utilidad":[0,9],"cubre":["e1","e2","e3","e4","e5","e6","e7","e8","e9"]},
+    {"id":"N02","presupuesto_total_nodo":1,"utilidad":[0,8],"cubre":["e10","e11","e12","e13","e14","e15","e16","e17"]},
+    {"id":"N03","presupuesto_total_nodo":1,"utilidad":[0,7],"cubre":["e18","e19","e20","e21","e22","e23","e24"]},
+    {"id":"N04","presupuesto_total_nodo":1,"utilidad":[0,6],"cubre":["e25","e26","e27","e28","e29","e30"]},
+    {"id":"N05","presupuesto_total_nodo":3,"utilidad":[0,27,49,64],"cubre":["e31","e32","e33","e34","e35"]},
+    {"id":"N06","presupuesto_total_nodo":3,"utilidad":[0,26,45,59],"cubre":["e36","e37","e38","e39"]},
+    {"id":"N07","presupuesto_total_nodo":3,"utilidad":[0,25,43,56],"cubre":["e40","e41","e42"]},
+    {"id":"N08","presupuesto_total_nodo":3,"utilidad":[0,24,41,53],"cubre":["e43","e44"]},
+    {"id":"N09","presupuesto_total_nodo":3,"utilidad":[0,4,7,9],"cubre":["e45"]},
+    {"id":"N10","presupuesto_total_nodo":3,"utilidad":[0,50,90,118],"cubre":["e46","e47","e48","e49","e50","e51"]}
+  ]
+}

@@ -1,0 +1,10 @@
+Variante 3: grafo con competencia
+
+[OK] el voraz respeta el presupuesto
+[OK] el óptimo exacto respeta el presupuesto
+[OK] la puntuación voraz coincide con su función objetivo
+[OK] el óptimo exacto no es peor que el voraz
+[OK] la heurística no es peor que su voraz base
+[OK] la variante de ganancia total se contrasta con el óptimo exacto
+
+RESULTADO: OK

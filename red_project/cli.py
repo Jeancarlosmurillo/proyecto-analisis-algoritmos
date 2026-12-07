@@ -8,6 +8,7 @@ from .allocation import greedy_allocate
 from .controls import run_all_controls, control_costos, control_rondas, control_grafo
 from .docente import run_case
 from .experiments import run_experiment, run_g2_experiment_v2
+from .g2_cases import run_g2_variants
 from .selection import (brute_force_select, greedy_budgeted_select,
                         greedy_select, maximum_coverage_utility)
 from .variants import (competitive_bruteforce, competitive_greedy,
@@ -83,6 +84,11 @@ def main() -> None:
         "--output", type=Path, default=Path("results/g2_experimentos_v2")
     )
     g2exp.add_argument("--repetitions", type=int, default=10)
+    g2cases = subparsers.add_parser(
+        "g2-variants", help="ejecuta los tres archivos JSON de variantes G2"
+    )
+    g2cases.add_argument("--input-dir", type=Path, default=Path("data/g2"))
+    g2cases.add_argument("--output", type=Path, default=Path("results/g2_variantes"))
     args = parser.parse_args()
     if args.command == "demo":
         _demo()
@@ -130,6 +136,14 @@ def main() -> None:
             command_argv=command_argv,
         )
         print(f"Resultados escritos en {result}")
+    elif args.command == "g2-variants":
+        result = run_g2_variants(args.input_dir, args.output)
+        for name, passed in result["checks"].items():
+            print(f"{name}: {'OK' if passed else 'FALLA'}")
+        print(result["competition_observation"])
+        print(f"Resultados escritos en {args.output}")
+        if not result["all_passed"]:
+            raise SystemExit(1)
     else:
         print(f"Resultados escritos en "
               f"{run_experiment(args.output, repetitions=args.repetitions)}")

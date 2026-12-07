@@ -1,0 +1,8 @@
+Variante 3: grafo aditivo
+
+[OK] el presupuesto asignado no supera B
+[OK] ningún nodo supera su capacidad
+[OK] h se aplicó según el grado de cada nodo
+[OK] el voraz cóncavo coincide con el óptimo enumerado
+
+RESULTADO: OK

@@ -1,0 +1,9 @@
+step,node,unit,marginal_gain_effective,cumulative_effective_gain,remaining_budget
+1,N05,1,20.0,20.0,7
+2,N03,1,16.0,36.0,6
+3,N07,1,15.0,51.0,5
+4,N02,1,14.0,65.0,4
+5,N08,1,14.0,79.0,3
+6,N04,1,13.0,92.0,2
+7,N05,2,13.0,105.0,1
+8,N09,1,13.0,118.0,0
