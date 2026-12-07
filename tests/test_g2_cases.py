@@ -96,6 +96,15 @@ class G2VariantIntegrationTests(unittest.TestCase):
         self.assertEqual(greedy["utility"], 1.0)
         self.assertEqual(greedy["utility"], exact["utility"])
 
+
+    def test_existing_output_directory_is_not_overwritten(self):
+        self.output.mkdir(parents=True)
+        sentinel = self.output / "keep.txt"
+        sentinel.write_text("preserve", encoding="utf-8")
+        with self.assertRaises(FileExistsError):
+            run_g2_variants(G2_INPUT, self.output)
+        self.assertEqual(sentinel.read_text(encoding="utf-8"), "preserve")
+
     def test_duplicate_graph_edge_is_rejected(self):
         with tempfile.TemporaryDirectory() as temp:
             temp_dir = Path(temp)

@@ -10,7 +10,7 @@ Desde la raíz del proyecto:
 python -m red_project.cli g2-variants --input-dir data/g2 --output results/g2_variantes
 ```
 
-El comando valida las estructuras de entrada, ejecuta cada escenario y escribe CSV de resumen, trazas y archivos de verificación. El estado global queda en `results/g2_variantes/verificacion_global.json`. Para repetir la ejecución, se recomienda indicar otra carpeta de salida y así conservar los resultados anteriores.
+El comando valida las estructuras de entrada, ejecuta cada escenario y escribe CSV de resumen, trazas y archivos de verificación. El estado global queda en `results/g2_variantes/verificacion_global.json`. La carpeta final se construye desde una ubicación temporal y solo se publica cuando las verificaciones pasan. Si la carpeta de salida ya contiene archivos, el comando se detiene para evitar sobrescribir resultados anteriores. Para repetir la ejecución, se recomienda indicar otra carpeta de salida.
 
 También se puede lanzar la secuencia de pruebas y la ejecución desde Windows PowerShell 5.1:
 
@@ -112,4 +112,4 @@ Para ejecutar toda la suite:
 python -m unittest discover -s tests -v
 ```
 
-La suite contiene 41 pruebas automatizadas. El comando imprime los resultados por variante y termina con código distinto de cero si alguna verificación falla.
+La suite contiene 42 pruebas automatizadas. El comando imprime los resultados por variante y termina con código distinto de cero si alguna verificación falla.
